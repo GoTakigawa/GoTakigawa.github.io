@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GTFX アップデート情報 - GTI</title>
+  <meta name="description" content="GTFXのお知らせと更新履歴。">
+  <link rel="canonical" href="https://www.gtinstruments.xyz/gtfx/">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DIN+Condensed&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .fx { max-width: 800px; margin: 0 auto; padding: 0 20px 100px; }
+    .fx-header { text-align: center; padding: 100px 0 60px; }
+    .fx-header h1 { font-family: 'Libre Baskerville', serif; font-size: 2.4rem; margin-bottom: 15px; }
+    .fx-header p { color: #ccc; }
+    .fx section { border-top: 1px solid var(--border); padding: 32px 0 40px; }
+    .fx h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; }
+    .fx article + article { margin-top: 32px; }
+    .fx h3 { font-size: 1.15rem; line-height: 1.6; }
+    .fx time { display: block; color: #9a978c; font-size: .9rem; }
+    .fx article p, .fx li, .fx .empty { color: #ccc; line-height: 1.8; overflow-wrap: anywhere; }
+    .fx article p { white-space: pre-line; margin-top: 8px; }
+    .fx ul { margin: 8px 0 0 1.3em; }
+    @media (max-width: 700px) {
+      .fx { padding: 0 16px 60px; }
+      .fx-header { padding: 104px 0 40px; }
+      .fx-header h1 { font-size: 1.7rem; }
+    }
+/* ── HAMBURGER MENU CSS ── */
+.gti-nav {
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;
+  height:64px;
+  background:rgba(10,10,8,.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #1e1d1b;
+  box-sizing: border-box;
+}
+.nav-logo { height:32px; mix-blend-mode:screen; }
+
+.ham-wrap { position:relative; width:52px; height:52px; z-index:300; }
+.ham-wrap::after { content:''; position:fixed; top:0; right:0; width:372px; height:100vh; pointer-events:none; }
+.ham-wrap:hover::after, .ham-wrap.active::after { pointer-events:all; }
+.ham { display:flex; flex-direction:column; justify-content:center; align-items:flex-end; gap:8px; width:52px; height:52px; cursor:pointer; background:none; border:none; padding:12px; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.ham span { display:block; width:100%; height:1px; background:#f0ede6; transition:transform .35s cubic-bezier(.16,1,.3,1),opacity .25s; transform-origin:center; }
+.ham.open span:nth-child(1) { transform:translateY(8px) rotate(45deg); }
+.ham.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+.ham.open span:nth-child(3) { transform:translateY(-8px) rotate(-45deg); }
+
+.overlay { position:fixed; inset:0; z-index:240; background:rgba(0,0,0,.55); opacity:0; pointer-events:none; transition:opacity .4s; }
+.overlay.visible { opacity:1; pointer-events:all; }
+
+.drawer { position:fixed; top:0; right:0; width:320px; height:100vh; background:#0d0d0b; border-left:1px solid #1e1d1b; z-index:250; display:flex; flex-direction:column; justify-content:center; padding:80px 0; transform:translateX(100%); transition:transform .5s cubic-bezier(.16,1,.3,1); box-sizing: border-box; overflow-y:auto; }
+.drawer.open { transform:translateX(0); }
+.drawer a { position:relative; display:flex; align-items:center; justify-content:space-between; padding:15px 40px; border-bottom:1px solid #1e1d1b; text-decoration:none; overflow:hidden; opacity:0; transform:translateX(16px); transition:background .25s,opacity .4s cubic-bezier(.16,1,.3,1),transform .4s cubic-bezier(.16,1,.3,1); }
+.drawer a:first-child { border-top:1px solid #1e1d1b; }
+.drawer a::after { content:''; position:absolute; bottom:0; left:0; right:0; height:1px; background:#6b21d6; transform:scaleX(0); transform-origin:left; transition:transform .4s cubic-bezier(.16,1,.3,1); }
+.drawer a:hover { background:rgba(107,33,214,.07); }
+.drawer a:hover::after { transform:scaleX(1); }
+.drawer.open a { opacity:1; transform:translateX(0); }
+.drawer.open a:nth-child(1) { transition-delay:.04s; }
+.drawer.open a:nth-child(2) { transition-delay:.07s; }
+.drawer.open a:nth-child(3) { transition-delay:.10s; }
+.drawer.open a:nth-child(4) { transition-delay:.13s; }
+.drawer.open a:nth-child(5) { transition-delay:.16s; }
+.drawer.open a:nth-child(6) { transition-delay:.19s; }
+.drawer.open a:nth-child(7) { transition-delay:.22s; }
+.drawer.open a:nth-child(8) { transition-delay:.25s; }
+.drawer.open a:nth-child(9) { transition-delay:.28s; }
+.drawer.open a:nth-child(10) { transition-delay:.31s; }
+.drawer.open a:nth-child(11) { transition-delay:.34s; }
+.drawer.open a:nth-child(12) { transition-delay:.37s; }
+.drawer.open a:nth-child(13) { transition-delay:.40s; }
+.drawer.open a:nth-child(14) { transition-delay:.43s; }
+.d-name { font-family:'Libre Baskerville',serif; font-size:1rem; color:rgba(240,237,230,.45); transition:color .25s; }
+.drawer a:hover .d-name { color:#f0ede6; }
+.d-arr { font-family:'Teko',sans-serif; font-size:.8rem; font-weight:300; color:#2e2d2a; opacity:0; transform:translateX(-6px); transition:color .25s,opacity .25s,transform .3s cubic-bezier(.16,1,.3,1); }
+.drawer a:hover .d-arr { opacity:1; transform:translateX(0); color:#6b21d6; }
+@media(max-width:900px){ .gti-nav{padding:0 28px; height:60px;} }
+@media(max-width:600px){ .gti-nav{padding:0 16px; height:56px;} .drawer{width:100%;} }
+@media(hover:none){
+  /* タッチデバイスではhoverブリッジ不要 */
+  .ham-wrap::after{display:none;}
+}
+  </style>
+<style>
+/* タッチ端末: メニューを開いている間はヘッダーをメニューより前面に出し、
+   「×」に変わったハンバーガーで閉じられるようにする */
+@media (hover:none){ body:has(#drawer.open) #nav{ z-index:260; } }
+</style>
+</head>
+<body>
+
+<!-- ── HAMBURGER MENU ── -->
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <a href="../index.html"><span class="d-name">Top</span><span class="d-arr">→</span></a>
+  <a href="../pricing/index.html"><span class="d-name">ギターカスタム / リペア料金表</span><span class="d-arr">→</span></a>
+  <a href="../gallery/index.html"><span class="d-name">Gallery</span><span class="d-arr">→</span></a>
+  <a href="../concept/index.html"><span class="d-name">CG Concept</span><span class="d-arr">→</span></a>
+  <a href="../ax/index.html"><span class="d-name">AX</span><span class="d-arr">→</span></a>
+  <a href="../pedal/index.html"><span class="d-name">Exhaust / Bass Distortion</span><span class="d-arr">→</span></a>
+  <a href="../contact/index.html"><span class="d-name">Contact</span><span class="d-arr">→</span></a>
+  <a href="../generator/index.html"><span class="d-name">Generator</span><span class="d-arr">→</span></a>
+  <a href="../explorer/index.html"><span class="d-name">Fretboard Explorer</span><span class="d-arr">→</span></a>
+  <a href="../about/index.html"><span class="d-name">About GTI</span><span class="d-arr">→</span></a>
+</div>
+
+<nav id="nav" class="gti-nav">
+  <a href="../index.html"><img src="../assets/images/logo.png" alt="GTI" class="nav-logo"></a>
+  <div class="ham-wrap" id="hamWrap">
+    <button class="ham" id="ham" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+  <main class="fx">
+    <div class="fx-header">
+      <h1>GTFX アップデート情報</h1>
+      <p id="latest"></p>
+    </div>
+    <section>
+      <h2>お知らせ</h2>
+      <div id="news"><p class="empty">読み込み中です。</p></div>
+    </section>
+    <section>
+      <h2>更新履歴</h2>
+      <div id="releases"><p class="empty">読み込み中です。</p></div>
+    </section>
+    <noscript><p>このページの表示には JavaScript が必要です。</p></noscript>
+  </main>
+
+  <footer>
+    <p>Copyright &copy; 2026 GTI.</p>
+  </footer>
+
+<script>
+// ── HAMBURGER MENU JS ──
+(function(){
+  const hamWrap=document.getElementById('hamWrap');
+  const ham=document.getElementById('ham');
+  const drawer=document.getElementById('drawer');
+  const overlay=document.getElementById('overlay');
+  if(!hamWrap || !ham || !drawer || !overlay) return;
+  let closeTimer=null;
+  let isTouch=false;
+  function openDrawer(){
+    clearTimeout(closeTimer);
+    drawer.classList.add('open');
+    overlay.classList.add('visible');
+    ham.classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+  function closeDrawer(){
+    clearTimeout(closeTimer);
+    closeTimer=setTimeout(()=>{
+      drawer.classList.remove('open');
+      overlay.classList.remove('visible');
+      ham.classList.remove('open');
+      document.body.style.overflow='';
+    },120);
+  }
+  function toggleDrawer(){
+    drawer.classList.contains('open') ? closeDrawer() : openDrawer();
+  }
+  ham.addEventListener('touchstart',function(e){
+    isTouch=true;
+    e.preventDefault();
+    toggleDrawer();
+  },{passive:false});
+  hamWrap.addEventListener('mouseenter',function(){ if(!isTouch) openDrawer(); });
+  hamWrap.addEventListener('mouseleave',function(){ if(!isTouch) closeDrawer(); });
+  drawer.addEventListener('mouseenter',function(){ if(!isTouch) clearTimeout(closeTimer); });
+  drawer.addEventListener('mouseleave',function(){ if(!isTouch) closeDrawer(); });
+  overlay.addEventListener('click', closeDrawer);
+  overlay.addEventListener('touchstart',function(e){ e.preventDefault(); closeDrawer(); },{passive:false});
+  window.addEventListener('mousemove',function(){ isTouch=false; },{passive:true});
+})();
+</script>
+
+<script>
+// 内容はすべて version.json から表示する（ページ側の編集は不要）
+(async function(){
+  const $=id=>document.getElementById(id);
+  const el=(tag,text)=>{ const e=document.createElement(tag); if(text) e.textContent=text; return e; };
+  const empty=text=>{ const p=el('p',text); p.className='empty'; return p; };
+  function item(title,date,body,changes){
+    const a=el('article');
+    if(date) a.append(el('time',date));
+    a.append(el('h3',title));
+    if(body) a.append(el('p',body));
+    if(changes && changes.length){
+      const ul=el('ul');
+      changes.forEach(c=>ul.append(el('li',c)));
+      a.append(ul);
+    }
+    return a;
+  }
+  try{
+    const res=await fetch('version.json',{cache:'no-cache'});
+    if(!res.ok) throw new Error(res.status);
+    const d=await res.json();
+    const news=(d.news||[]).map(n=>item(n.title,n.date,n.body));
+    const rel=(d.releases||[]).map(r=>item('Version '+r.version,r.date,null,r.changes));
+    if(d.latest) $('latest').textContent='最新バージョン：'+d.latest;
+    $('news').replaceChildren(...(news.length?news:[empty('現在お知らせはありません。')]));
+    $('releases').replaceChildren(...(rel.length?rel:[empty('更新履歴はまだありません。')]));
+  }catch(e){
+    $('news').replaceChildren(empty('情報を読み込めませんでした。時間をおいて再度お試しください。'));
+    $('releases').replaceChildren(empty('情報を読み込めませんでした。'));
+  }
+})();
+</script>
+
+</body>
+</html>
